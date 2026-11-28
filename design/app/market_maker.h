@@ -8,8 +8,9 @@
 //
 // Cold path: on the CPU (software/cold_path.cpp), which samples the mid,
 // updates volatility, computes the credit and checks the loss limit. OnTimer
-// receives its results (the credit and the halt) and reconciles the quote
-// history.
+// receives its results (the credit and the halt). (The quote history and its
+// reconciliation are gone: they only wrote to the decision log, which does
+// nothing in hardware.)
 #pragma once
 
 #include <cstddef>
@@ -42,7 +43,6 @@ public:
 private:
     void Requote();
     void QuoteSide(sim::Side side, sim::Price desired);
-    void Reconcile(sim::Timestamp now);
 
     // Rare: cancels everything and stops quoting for the rest of the run.
     // Kept out of line so it doesn't bloat the quoting code.
@@ -59,7 +59,6 @@ private:
     sim::Price credit_ = kMinCredit;
     std::uint64_t next_sequence_ = 1;
     bool halted_ = false;
-    std::size_t reconciled_ = 0;  // quote history entries already reconciled
 };
 
 }  // namespace app

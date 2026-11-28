@@ -114,20 +114,7 @@ void MarketMaker::OnTimer(sim::Timestamp now, sim::Price credit, bool halt) {
         Halt("loss limit breached");
     }
 
-    Reconcile(now);
     latency_.Record(sim::DeliveryKind::Timer, now);
-}
-
-// Checks every quote sent since the last timer: on the tick grid, standard
-// size, positive price.
-void MarketMaker::Reconcile(sim::Timestamp now) {
-    const auto& history = orders_.history();
-    for (; reconciled_ < history.size(); ++reconciled_) {
-        const QuoteRecord& r = history[reconciled_];
-        if (r.price <= 0 || r.price % sim::kTickSize != 0 || r.shares != kQuoteShares) {
-            decisions_.Note(now, "RECONCILE mismatch");
-        }
-    }
 }
 
 void MarketMaker::Halt(const char* reason) {

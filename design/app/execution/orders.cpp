@@ -9,7 +9,6 @@ void OrderManager::SendQuote(sim::Side side, sim::Price price, std::uint32_t sha
     const sim::Token token = next_token_++;
     const sim::Timestamp now = session_.Now();
 
-    history_.push_back({now, side, price, shares, token});
     log_.Record(now, q.live ? "REPLACE" : "ENTER", side, price, shares, token);
 
     if (q.live) {

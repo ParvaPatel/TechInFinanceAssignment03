@@ -27,34 +27,6 @@ struct Quote {
     sim::Token pending_token = 0;
 };
 
-// Every quote we send, kept for the end-of-day reconciliation against the
-// exchange's records.
-struct QuoteRecord {
-    sim::Timestamp time;
-    sim::Side side;
-    sim::Price price;
-    std::uint32_t shares;
-    sim::Token token;
-};
-
-// (HLS port: fixed-capacity stand-in for std::vector<QuoteRecord>; HLS has
-// no dynamic allocation. Records past the capacity are dropped.)
-class QuoteHistory {
-public:
-    static constexpr std::size_t kCapacity = 256;
-    void push_back(const QuoteRecord& record) {
-        if (size_ < kCapacity) {
-            records_[size_++] = record;
-        }
-    }
-    std::size_t size() const { return size_; }
-    const QuoteRecord& operator[](std::size_t i) const { return records_[i]; }
-
-private:
-    QuoteRecord records_[kCapacity] = {};
-    std::size_t size_ = 0;
-};
-
 class OrderManager {
 public:
     OrderManager(sim::OrderEntrySession& session, DecisionLog& log)
@@ -80,7 +52,6 @@ public:
 
     std::int64_t position() const { return position_; }
     std::int64_t cash() const { return cash_; }
-    const QuoteHistory& history() const { return history_; }
 
 private:
     Quote* FindByToken(sim::Token token);
@@ -93,7 +64,6 @@ private:
     sim::Token next_token_ = 1;
     std::int64_t position_ = 0;  // shares, positive = long
     std::int64_t cash_ = 0;      // Price units x shares
-    QuoteHistory history_;
 };
 
 }  // namespace app
