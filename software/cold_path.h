@@ -40,6 +40,14 @@ public:
     // Called on every timer tick, with the chip's state after its latest
     // event (nothing has changed since).
     Control OnTimer(const Status& latest);
+
+private:
+    // Assignment 1's VolatilityEstimator: EWMA of squared log returns of the
+    // mid, sampled once per timer tick.
+    double ema_variance_ = 0.0;
+    double last_mid_ = 0.0;
+    std::int64_t sampled_mid_ = 0;  // mid at the last timer with a valid book; 0 = none yet
+    bool loss_limit_breached_ = false;  // latched: once set, stays set
 };
 
 }  // namespace software

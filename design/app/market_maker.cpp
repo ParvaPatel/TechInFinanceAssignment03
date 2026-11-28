@@ -85,11 +85,9 @@ void MarketMaker::Requote() {
     }
 
     const sim::Price fair_value = CalcMicroprice(top);
-    // Always price off the latest volatility estimate.
-    const sim::Price credit = CalcCredit(vol_.Variance(), sampled_mid_);
-
-    QuoteSide(sim::Side::Buy, RoundToTick(fair_value - credit, sim::Side::Buy));
-    QuoteSide(sim::Side::Sell, RoundToTick(fair_value + credit, sim::Side::Sell));
+    // The credit from the latest timer tick (the latest volatility estimate).
+    QuoteSide(sim::Side::Buy, RoundToTick(fair_value - credit_, sim::Side::Buy));
+    QuoteSide(sim::Side::Sell, RoundToTick(fair_value + credit_, sim::Side::Sell));
 }
 
 void MarketMaker::QuoteSide(sim::Side side, sim::Price desired) {
@@ -105,19 +103,12 @@ void MarketMaker::QuoteSide(sim::Side side, sim::Price desired) {
     orders_.SendQuote(side, desired, kQuoteShares);
 }
 
-void MarketMaker::OnTimer(sim::Timestamp now) {
-    const BookTop& top = book_.top();
-    if (top.Valid()) {
-        sampled_mid_ = (top.bid_price + top.ask_price) / 2;
-        vol_.Update(static_cast<double>(sampled_mid_));
-    }
-
-    // Loss limit: marked to the sampled mid. Skipped until there is a mark.
-    if (sampled_mid_ != 0) {
-        const std::int64_t pnl = orders_.cash() + orders_.position() * sampled_mid_;
-        if (pnl < -kLossLimit) {
-            risk_.LatchLossLimit();
-        }
+// The cold path ran in software just before this (software/cold_path.cpp):
+// `credit` and `halt` are its results.
+void MarketMaker::OnTimer(sim::Timestamp now, sim::Price credit, bool halt) {
+    credit_ = credit;
+    if (halt) {
+        risk_.LatchLossLimit();
     }
     if (risk_.Halted() && !halted_) {
         Halt("loss limit breached");

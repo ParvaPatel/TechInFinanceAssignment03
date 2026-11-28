@@ -15,11 +15,6 @@ void market_maker_top(unsigned char kind, const unsigned char message[64], unsig
                       unsigned char orders[4][64], unsigned char order_sizes[4],
                       unsigned char* order_count, bool* book_valid, long long* bid_price,
                       long long* ask_price, long long* position, long long* cash) {
-    // The cold path (volatility, credit, loss limit) still runs here, in
-    // hardware (MarketMaker::OnTimer), so the software cold path's results
-    // aren't used.
-    (void)credit;
-    (void)halt;
     static app::DecisionLog decisions;
     static app::LatencyLog latency;
     static sim::OrderEntrySession session;
@@ -38,7 +33,7 @@ void market_maker_top(unsigned char kind, const unsigned char message[64], unsig
     } else if (kind == kEventExecutionReport) {
         market_maker.OnExecutionReport(view);
     } else {
-        market_maker.OnTimer(now);
+        market_maker.OnTimer(now, credit, halt);
     }
 
     for (int i = 0; i < sim::kMaxOrdersPerEvent; ++i) {

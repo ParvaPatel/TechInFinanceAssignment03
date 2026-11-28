@@ -6,8 +6,10 @@
 // sides are re-evaluated against the current fair value and requoted if the
 // desired price differs from the resting one.
 //
-// Cold path: OnTimer samples the mid, updates volatility, checks the loss
-// limit, and reconciles the quote history.
+// Cold path: on the CPU (software/cold_path.cpp), which samples the mid,
+// updates volatility, computes the credit and checks the loss limit. OnTimer
+// receives its results (the credit and the halt) and reconciles the quote
+// history.
 #pragma once
 
 #include <cstddef>
@@ -31,7 +33,7 @@ public:
 
     void OnMarketData(sim::Bytes bytes);
     void OnExecutionReport(sim::Bytes bytes);
-    void OnTimer(sim::Timestamp now);
+    void OnTimer(sim::Timestamp now, sim::Price credit, bool halt);
 
     const OrderManager& orders() const { return orders_; }
     // (HLS port: for the status outputs in top.cpp.)
@@ -52,8 +54,9 @@ private:
     OrderManager orders_;
     Book book_;
     RiskGate risk_;
-    VolatilityEstimator vol_;
-    sim::Price sampled_mid_ = 0;  // mid at the last timer with a valid book; 0 = none yet
+    // The half-spread, from the software cold path at the last timer tick.
+    // Before the first tick: assignment 1's credit with no volatility yet.
+    sim::Price credit_ = kMinCredit;
     std::uint64_t next_sequence_ = 1;
     bool halted_ = false;
     std::size_t reconciled_ = 0;  // quote history entries already reconciled
