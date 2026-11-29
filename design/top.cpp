@@ -20,8 +20,10 @@ void market_maker_top(unsigned char kind, const unsigned char message[64], unsig
     static sim::OrderEntrySession session;
     static app::MarketMaker market_maker(session, decisions, latency);
 
+    // Only the message's own bytes (none for a timer): each byte read from
+    // `message` is a memory access, and costs cycles.
     unsigned char bytes[64];
-    for (int i = 0; i < 64; ++i) {
+    for (int i = 0; i < size && i < 64; ++i) {
         bytes[i] = message[i];
     }
     session.now = now;
@@ -36,8 +38,10 @@ void market_maker_top(unsigned char kind, const unsigned char message[64], unsig
         market_maker.OnTimer(now, credit, halt);
     }
 
-    for (int i = 0; i < sim::kMaxOrdersPerEvent; ++i) {
-        for (int j = 0; j < 64; ++j) {
+    // Only the orders sent, and only their own bytes: the testbench reads
+    // nothing else (top.h), and each byte written is a memory access.
+    for (int i = 0; i < session.sent_count; ++i) {
+        for (int j = 0; j < session.sent[i].size; ++j) {
             orders[i][j] = session.sent[i].data[j];
         }
         order_sizes[i] = session.sent[i].size;
