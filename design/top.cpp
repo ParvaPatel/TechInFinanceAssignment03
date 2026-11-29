@@ -8,6 +8,8 @@
 // (in hardware: registers and RAMs inside the block).
 #include "top.h"
 
+#include <cstdint>
+
 #include "app/market_maker.h"
 
 void market_maker_top(unsigned char kind, const unsigned char message[64], unsigned char size,
@@ -20,16 +22,24 @@ void market_maker_top(unsigned char kind, const unsigned char message[64], unsig
     static sim::OrderEntrySession session;
     static app::MarketMaker market_maker(session, decisions, latency);
 
-    // Only the message's own bytes (none for a timer): each byte read from
-    // `message` is a memory access, and costs cycles.
-    unsigned char bytes[64];
-    for (int i = 0; i < size && i < 64; ++i) {
-        bytes[i] = message[i];
+    // The message as 64-bit words (none for a timer): each read from
+    // `message` is a memory access, and the bus carries 64 bits, so 8 reads
+    // instead of a byte at a time. All 8, in a fully unrolled loop, so that
+    // every index is a constant and `words` can be registers, not a RAM.
+    // (`Word` may alias the bytes, so reading them through it is allowed.)
+    typedef std::uint64_t __attribute__((may_alias)) Word;
+    const Word* message_words = reinterpret_cast<const Word*>(message);
+    std::uint64_t words[8] = {};
+    if (kind != kEventTimer) {
+#pragma unroll
+        for (int w = 0; w < 8; ++w) {
+            words[w] = message_words[w];
+        }
     }
     session.now = now;
     session.sent_count = 0;
 
-    const sim::Bytes view(bytes, size);
+    const sim::Bytes view(words, size);
     if (kind == kEventMarketData) {
         market_maker.OnMarketData(view);
     } else if (kind == kEventExecutionReport) {

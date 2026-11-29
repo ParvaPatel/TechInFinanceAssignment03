@@ -20,27 +20,31 @@ namespace sim {
 
 constexpr std::size_t kMaxPacketSize = 64;
 
-// A read-only view of some bytes (the parts of std::span that the app uses).
+// A read-only view of a message (the parts of std::span that the app uses),
+// held as little-endian 64-bit words: byte i is bits 8*(i%8) to 8*(i%8)+7 of
+// words[i/8]. (Was a byte pointer. In hardware the message arrives over a
+// 64-bit bus, and reading it a word per access takes 8 times fewer accesses
+// than a byte per access.)
 class Bytes {
 public:
-    Bytes(const std::uint8_t* data, std::size_t size) : data_(data), size_(size) {}
+    Bytes(const std::uint64_t* words, std::size_t size) : words_(words), size_(size) {}
 
-    const std::uint8_t* data() const { return data_; }
+    const std::uint64_t* data() const { return words_; }
     std::size_t size() const { return size_; }
     bool empty() const { return size_ == 0; }
-    Bytes first(std::size_t count) const { return Bytes(data_, count); }
-    std::uint8_t operator[](std::size_t i) const { return data_[i]; }
+    Bytes first(std::size_t count) const { return Bytes(words_, count); }
+    std::uint8_t operator[](std::size_t i) const {
+        return static_cast<std::uint8_t>(words_[i / 8] >> (8 * (i % 8)));
+    }
 
 private:
-    const std::uint8_t* data_;
+    const std::uint64_t* words_;
     std::size_t size_;
 };
 
 struct Packet {
     std::uint8_t size = 0;
     std::array<std::uint8_t, kMaxPacketSize> data{};
-
-    Bytes view() const { return Bytes(data.data(), size); }
 };
 
 // Serializes a message (specialized per message type in wire_fields.h).

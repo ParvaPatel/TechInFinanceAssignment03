@@ -15,11 +15,20 @@
 
 namespace sim {
 
+// Reads the field of type T at byte `offset` of a message held as
+// little-endian 64-bit words (see Bytes in wire.h). A field may straddle two
+// words. With the offsets constant, as they all are, this is only wiring: no
+// memory access per byte.
 template <typename T>
-T Load(const std::uint8_t* bytes, int offset) {
-    std::uint64_t value = 0;
-    for (int i = 0; i < static_cast<int>(sizeof(T)); ++i) {
-        value |= static_cast<std::uint64_t>(bytes[offset + i]) << (8 * i);
+T Load(const std::uint64_t* words, int offset) {
+    const int word = offset / 8;
+    const int shift = 8 * (offset % 8);
+    std::uint64_t value = words[word] >> shift;
+    if (shift + 8 * static_cast<int>(sizeof(T)) > 64) {
+        value |= words[word + 1] << (64 - shift);
+    }
+    if (sizeof(T) < 8) {
+        value &= (std::uint64_t{1} << (8 * sizeof(T))) - 1;  // the field's own bytes only
     }
     return static_cast<T>(value);
 }
@@ -36,7 +45,7 @@ void Store(std::uint8_t* bytes, int offset, T field) {
 
 template <>
 inline md::Header Decode<md::Header>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     md::Header m;
     m.type = Load<md::MsgType>(b, 0);
     m.instrument = Load<InstrumentId>(b, 1);
@@ -47,7 +56,7 @@ inline md::Header Decode<md::Header>(Bytes s) {
 
 template <>
 inline md::AddOrder Decode<md::AddOrder>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     md::AddOrder m;
     m.header = Decode<md::Header>(s);
     m.order_ref = Load<OrderRef>(b, 19);
@@ -59,7 +68,7 @@ inline md::AddOrder Decode<md::AddOrder>(Bytes s) {
 
 template <>
 inline md::OrderExecuted Decode<md::OrderExecuted>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     md::OrderExecuted m;
     m.header = Decode<md::Header>(s);
     m.order_ref = Load<OrderRef>(b, 19);
@@ -70,7 +79,7 @@ inline md::OrderExecuted Decode<md::OrderExecuted>(Bytes s) {
 
 template <>
 inline md::OrderCancel Decode<md::OrderCancel>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     md::OrderCancel m;
     m.header = Decode<md::Header>(s);
     m.order_ref = Load<OrderRef>(b, 19);
@@ -80,7 +89,7 @@ inline md::OrderCancel Decode<md::OrderCancel>(Bytes s) {
 
 template <>
 inline md::OrderDelete Decode<md::OrderDelete>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     md::OrderDelete m;
     m.header = Decode<md::Header>(s);
     m.order_ref = Load<OrderRef>(b, 19);
@@ -89,7 +98,7 @@ inline md::OrderDelete Decode<md::OrderDelete>(Bytes s) {
 
 template <>
 inline md::OrderReplace Decode<md::OrderReplace>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     md::OrderReplace m;
     m.header = Decode<md::Header>(s);
     m.original_order_ref = Load<OrderRef>(b, 19);
@@ -103,7 +112,7 @@ inline md::OrderReplace Decode<md::OrderReplace>(Bytes s) {
 
 template <>
 inline oe::ReportHeader Decode<oe::ReportHeader>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     oe::ReportHeader m;
     m.type = Load<oe::OutboundType>(b, 0);
     m.sequence = Load<std::uint64_t>(b, 1);
@@ -113,7 +122,7 @@ inline oe::ReportHeader Decode<oe::ReportHeader>(Bytes s) {
 
 template <>
 inline oe::Accepted Decode<oe::Accepted>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     oe::Accepted m;
     m.header = Decode<oe::ReportHeader>(s);
     m.token = Load<Token>(b, 17);
@@ -128,7 +137,7 @@ inline oe::Accepted Decode<oe::Accepted>(Bytes s) {
 
 template <>
 inline oe::Replaced Decode<oe::Replaced>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     oe::Replaced m;
     m.header = Decode<oe::ReportHeader>(s);
     m.replacement_token = Load<Token>(b, 17);
@@ -142,7 +151,7 @@ inline oe::Replaced Decode<oe::Replaced>(Bytes s) {
 
 template <>
 inline oe::Executed Decode<oe::Executed>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     oe::Executed m;
     m.header = Decode<oe::ReportHeader>(s);
     m.token = Load<Token>(b, 17);
@@ -155,7 +164,7 @@ inline oe::Executed Decode<oe::Executed>(Bytes s) {
 
 template <>
 inline oe::Rejected Decode<oe::Rejected>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     oe::Rejected m;
     m.header = Decode<oe::ReportHeader>(s);
     m.token = Load<Token>(b, 17);
@@ -165,7 +174,7 @@ inline oe::Rejected Decode<oe::Rejected>(Bytes s) {
 
 template <>
 inline oe::Canceled Decode<oe::Canceled>(Bytes s) {
-    const std::uint8_t* b = s.data();
+    const std::uint64_t* b = s.data();
     oe::Canceled m;
     m.header = Decode<oe::ReportHeader>(s);
     m.token = Load<Token>(b, 17);
