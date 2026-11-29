@@ -1,0 +1,163 @@
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:       0/    365     0%
+Info: 	                DCCA:       0/     56     0%
+Info: 	              DP16KD:      64/    208    30%
+Info: 	          MULT18X18D:      28/    156    17%
+Info: 	              ALU54B:       0/     78     0%
+Info: 	             EHXPLLL:       0/      4     0%
+Info: 	             EXTREFB:       0/      2     0%
+Info: 	                DCUA:       0/      2     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    224     0%
+Info: 	            SIOLOGIC:       0/    141     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/     14     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	          TRELLIS_FF:    9771/  83640    11%
+Info: 	        TRELLIS_COMB:   24691/  83640    29%
+Info: 	        TRELLIS_RAMW:       0/  10455     0%
+
+
+Info: Critical path report for clock 'clock' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_23.Q
+Info:    routing  0.89  1.41 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state[69] (52,11) -> (53,11)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_Z_D_LUT4_Z.B
+Info:                          Defined in:
+Info:                               market_maker_top.v:5261.14-5261.28
+Info:      logic  0.24  1.65 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_Z_D_LUT4_Z.F
+Info:    routing  0.60  2.25 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_Z_D[2] (53,11) -> (53,11)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  2.48 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_Z.F
+Info:    routing  0.43  2.92 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C[1] (53,11) -> (53,11)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_D.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  3.15 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_D.F
+Info:    routing  0.72  3.87 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_D_Z[1] (53,11) -> (53,9)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_D_Z_LUT4_D.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  4.11 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_D_Z_LUT4_D.F
+Info:    routing  1.15  5.26 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_1_Z_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z[2] (53,9) -> (52,8)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_A_LUT4_A_Z_LUT4_Z_B_LUT4_Z_C_LUT4_C_1.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  5.49 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_A_LUT4_A_Z_LUT4_Z_B_LUT4_Z_C_LUT4_C_1.F
+Info:    routing  0.42  5.91 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_A_LUT4_A_Z_LUT4_Z_B_LUT4_Z_C_LUT4_C_1_Z[3] (52,8) -> (53,8)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_42_DI_LUT4_Z_C_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  6.15 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_42_DI_LUT4_Z_C_LUT4_Z.F
+Info:    routing  1.17  7.32 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_42_DI_LUT4_Z_C[2] (53,8) -> (55,6)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_A_LUT4_A_Z_LUT4_Z_1_A_LUT4_A_Z_LUT4_Z_A_LUT4_A_1_Z_LUT4_Z_A_LUT4_A_1_Z_LUT4_Z_2_B_LUT4_D_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  7.55 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_A_LUT4_A_Z_LUT4_Z_1_A_LUT4_A_Z_LUT4_Z_A_LUT4_A_1_Z_LUT4_Z_A_LUT4_A_1_Z_LUT4_Z_2_B_LUT4_D_Z_LUT4_Z_D_LUT4_D_Z_LUT4_Z.F
+Info:    routing  0.72  8.27 Net Mout_oe_ram_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_Z_2_D_LUT4_Z_B_LUT4_Z_C_LUT4_D_1_Z_PFUMX_Z_ALUT_LUT4_Z_D_LUT4_Z_C_LUT4_D_Z_LUT4_Z_1_D_LUT4_C_Z_LUT4_C_Z_LUT4_Z_A[3] (55,6) -> (55,6)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_A_LUT4_A_Z_LUT4_Z_1_A_LUT4_A_Z_LUT4_Z_A_LUT4_A_1_Z_LUT4_Z_A_LUT4_A.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  8.51 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_C_Z_LUT4_D_Z_LUT4_Z_A_LUT4_A_Z_LUT4_Z_1_A_LUT4_A_Z_LUT4_Z_A_LUT4_A_1_Z_LUT4_Z_A_LUT4_A.F
+Info:    routing  1.21  9.72 Net Mout_addr_ram_LUT4_Z_16_D_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_C_LUT4_Z_C[1] (55,6) -> (52,8)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_74_DI_LUT4_Z_C_LUT4_D_Z_LUT4_Z_3_A_LUT4_A_Z_LUT4_Z_B_LUT4_B_Z_LUT4_C_Z_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_LUT4_Z_D_LUT4_Z_D_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  9.96 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_74_DI_LUT4_Z_C_LUT4_D_Z_LUT4_Z_3_A_LUT4_A_Z_LUT4_Z_B_LUT4_B_Z_LUT4_C_Z_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_LUT4_Z_D_LUT4_Z_D_LUT4_Z.F
+Info:    routing  0.52  10.48 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_74_DI_LUT4_Z_C_LUT4_D_Z_LUT4_Z_3_A_LUT4_A_Z_LUT4_Z_B_LUT4_B_Z_LUT4_C_Z_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_LUT4_Z_D_LUT4_Z_D[3] (52,8) -> (54,9)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_74_DI_LUT4_Z_C_LUT4_D_Z_LUT4_Z_3_A_LUT4_A_Z_LUT4_Z_B_LUT4_B_Z_LUT4_C_Z_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_LUT4_Z_D_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  10.71 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_74_DI_LUT4_Z_C_LUT4_D_Z_LUT4_Z_3_A_LUT4_A_Z_LUT4_Z_B_LUT4_B_Z_LUT4_C_Z_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_LUT4_Z_D_LUT4_Z.F
+Info:    routing  0.80  11.51 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_74_DI_LUT4_Z_C_LUT4_D_Z_LUT4_Z_3_A_LUT4_A_Z_LUT4_Z_B_LUT4_B_Z_LUT4_C_Z_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_LUT4_Z_D[3] (54,9) -> (54,9)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_74_DI_LUT4_Z_C_LUT4_D_Z_LUT4_Z_3_A_LUT4_A_Z_LUT4_Z_B_LUT4_B_Z_LUT4_C_Z_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  11.75 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_74_DI_LUT4_Z_C_LUT4_D_Z_LUT4_Z_3_A_LUT4_A_Z_LUT4_Z_B_LUT4_B_Z_LUT4_C_Z_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_LUT4_Z.F
+Info:    routing  0.61  12.36 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_74_DI_LUT4_Z_C_LUT4_D_Z_LUT4_Z_3_A_LUT4_A_Z_LUT4_Z_B_LUT4_B_Z_LUT4_C_Z_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z[3] (54,9) -> (54,9)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_D_Z_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  12.60 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_D_Z_LUT4_Z_1.F
+Info:    routing  1.33  13.93 Net _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_D_Z[0] (54,9) -> (52,21)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_D_Z_LUT4_D.B
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  14.16 Source _market_maker_top_i0.Datapath_i._ZN3app11MarketMaker7RequoteEv_812_i0.Datapath_i.fu__ZN3app11MarketMaker7RequoteEv_500115_513429.Controller_i._present_state_TRELLIS_FF_Q_26_DI_LUT4_B_Z_LUT4_D_Z_LUT4_D.F
+Info:    routing  1.36  15.52 Net Mout_Wdata_ram_LUT4_Z_11_D_PFUMX_Z_C0[3] (52,21) -> (53,11)
+Info:                          Sink Mout_oe_ram_LUT4_Z_C_LUT4_Z_D_LUT4_C.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  15.76 Source Mout_oe_ram_LUT4_Z_C_LUT4_Z_D_LUT4_C.F
+Info:    routing  1.31  17.06 Net Mout_addr_ram_LUT4_Z_16_D_LUT4_Z_D[2] (53,11) -> (56,4)
+Info:                          Sink Mout_addr_ram_PFUMX_Z_C0_LUT4_Z_1_D_LUT4_Z_1_D_LUT4_Z_2.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  17.30 Source Mout_addr_ram_PFUMX_Z_C0_LUT4_Z_1_D_LUT4_Z_1_D_LUT4_Z_2.F
+Info:    routing  1.11  18.41 Net Mout_addr_ram_PFUMX_Z_C0_LUT4_Z_1_D_LUT4_Z_1_D[3] (56,4) -> (56,14)
+Info:                          Sink Mout_addr_ram_PFUMX_Z_C0_LUT4_Z_1_D_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  18.65 Source Mout_addr_ram_PFUMX_Z_C0_LUT4_Z_1_D_LUT4_Z_1.F
+Info:    routing  1.60  20.24 Net Mout_addr_ram_PFUMX_Z_C0_LUT4_Z_1_D[3] (56,14) -> (35,14)
+Info:                          Sink Mout_addr_ram_PFUMX_Z_C0_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  20.48 Source Mout_addr_ram_PFUMX_Z_C0_LUT4_Z_1.F
+Info:    routing  0.67  21.15 Net Mout_addr_ram_PFUMX_Z_C0[4] (35,14) -> (35,15)
+Info:                          Sink Mout_addr_ram_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  21.41 Source Mout_addr_ram_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  1.28  22.68 Net Mout_addr_ram[24] (35,15) -> (48,16)
+Info:                          Sink Mout_addr_ram_LUT4_Z_D_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_1_D_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  22.92 Source Mout_addr_ram_LUT4_Z_D_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_1_D_LUT4_Z.F
+Info:    routing  0.42  23.34 Net Mout_addr_ram_LUT4_Z_D_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_1_D[3] (48,16) -> (48,16)
+Info:                          Sink Mout_addr_ram_LUT4_Z_D_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  23.58 Source Mout_addr_ram_LUT4_Z_D_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_1.F
+Info:    routing  1.27  24.84 Net Mout_addr_ram_LUT4_Z_D_LUT4_D_Z_PFUMX_BLUT_Z[4] (48,16) -> (52,19)
+Info:                          Sink _market_maker_top_i0.Controller_i._present_state_TRELLIS_FF_Q_15_DI_LUT4_D_Z_LUT4_D_Z_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  25.10 Source _market_maker_top_i0.Controller_i._present_state_TRELLIS_FF_Q_15_DI_LUT4_D_Z_LUT4_D_Z_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  2.60  27.70 Net _market_maker_top_i0.Controller_i._present_state_TRELLIS_FF_Q_15_DI_LUT4_D_Z_LUT4_D_Z[5] (52,19) -> (55,51)
+Info:                          Sink Mout_we_ram_LUT4_C_1.M
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  27.95 Source Mout_we_ram_LUT4_C_1.OFX
+Info:    routing  1.03  28.98 Net Mout_we_ram_LUT4_C_1_Z_PFUMX_ALUT_Z_L6MUX21_D1_Z[2] (55,51) -> (60,53)
+Info:                          Sink _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.5_DIB5_LUT4_Z_C_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  29.22 Source _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.5_DIB5_LUT4_Z_C_LUT4_Z.F
+Info:    routing  1.04  30.26 Net _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.5_DIB5_LUT4_Z_C[4] (60,53) -> (55,52)
+Info:                          Sink _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.7_DIB5_LUT4_Z_D_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  30.51 Source _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.7_DIB5_LUT4_Z_D_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.93  31.44 Net _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.7_DIB5_LUT4_Z_D[3] (55,52) -> (53,51)
+Info:                          Sink _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.7_DIB5_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  31.67 Source _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.7_DIB5_LUT4_Z.F
+Info:    routing  3.51  35.18 Net _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.7_DIB5 (53,51) -> (4,46)
+Info:                          Sink _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.15.DIB5
+Info:      setup  0.13  35.32 Source _market_maker_top_i0.Datapath_i.array_501294_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.15.DIB5
+Info: 6.64 ns logic, 28.68 ns routing

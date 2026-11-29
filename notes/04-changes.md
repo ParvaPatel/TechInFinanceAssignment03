@@ -2,7 +2,7 @@
 
 *Written 2026-11-28. Previous: [03-baseline.md](03-baseline.md).*
 
-Every number here was measured on a scratch copy built step by step from the starter, and is re-measured on the real repo as each step is committed and tagged. Cycles come from `make verify-rtl` (all 7 scenarios); resources and clock frequency come from `make timing`. **Latency in ns = cycles × minimum clock period, calculated**, never measured directly.
+Every number here was first measured on a scratch copy built step by step from the starter, then **re-measured on the real repo for every step** as it was committed and tagged (`step-1-cold-path` … `step-9-clock-20ns`): all cycle counts and every `make timing` result came out identical. The only exception is step 3, whose `make timing` doesn't finish (section 4). Cycles come from `make verify-rtl` (all 7 scenarios); resources and clock frequency come from `make timing`. **Latency in ns = cycles × minimum clock period, calculated**, never measured directly.
 
 ## Contents
 
@@ -34,7 +34,8 @@ Every number here was measured on a scratch copy built step by step from the sta
 | 5. Copy only what's used | 233 / 646 | 216 / 428 | 31 | 27,292 |
 | 6. Tables in their own memories | 237 / 653 | 216 / 430 | 31 | **168** |
 | 7. Message read as words | 159 / 576 | 129 / 339 | 31 | 91 |
-| 8. Orders written as words | **100 / 198** | **93 / 150** | 30 | 91 |
+| 8. Orders written as words | 100 / 198 | 93 / 150 | 30 | 91 |
+| **9. Bambu at 20 ns (final)** | **88 / 182** | **80 / 136** | 29 | 90 |
 
 **Resources and clock** (`make timing`):
 
@@ -46,9 +47,10 @@ Every number here was measured on a scratch copy built step by step from the sta
 | 3 | 132 (84%) | 41,580 (49%) | 17,781 | 56 (26%) | fits, but routing didn't converge (stopped after 2,080 s of routing, 145,308 wires still overused) | — |
 | 4 | 31 (19%) | 38,185 (45%) | 16,331 | 56 (26%) | 27.33 MHz (36.59 ns) | 36.5 µs / 42.2 µs |
 | 5 | 31 (19%) | 38,294 (45%) | 15,877 | 56 (26%) | 29.44 MHz (33.97 ns) | 7.9 µs / 21.9 µs |
-| 6 | 32 (21%) | 35,458 (42%) | 14,946 | 64 (31%) | 29.65 MHz (33.73 ns) | 8.0 µs / 22.0 µs |
-| 7 | 28 (18%) | 35,300 (42%) | 14,819 | 64 (31%) | 29.09 MHz (34.38 ns) | 5.5 µs / 19.8 µs |
-| 8 | 28 (17%) | 28,820 (34%) | 11,205 | 64 (31%) | 30.40 MHz (32.89 ns) | **3.3 µs / 6.5 µs** |
+| 6 | 32 (20%) | 35,458 (42%) | 14,946 | 64 (30%) | 29.65 MHz (33.73 ns) | 8.0 µs / 22.0 µs |
+| 7 | 28 (17%) | 35,300 (42%) | 14,819 | 64 (30%) | 29.09 MHz (34.38 ns) | 5.5 µs / 19.8 µs |
+| 8 | 28 (17%) | 28,820 (34%) | 11,205 | 64 (30%) | 30.40 MHz (32.89 ns) | 3.3 µs / 6.5 µs |
+| **9. Bambu at 20 ns (final)** | **28 (17%)** | **24,907 (29%)** | **9,927** | **64 (30%)** | **29.85 MHz (33.50 ns)** | **2.95 µs / 6.10 µs** |
 
 ---
 
@@ -163,8 +165,13 @@ Cycles for step 8 at different `HLS_CLOCK_PERIOD` values, and with `--do-not-cha
 | 5 ns | 157 / 310 | 151 | 30.37 MHz (32.93 ns: 5.18 logic, 27.74 routing) | 5.2 µs / 10.2 µs: **worse** |
 | **10 ns (default)** | 100 / 198 | 93 | 30.40 MHz | 3.3 µs / 6.5 µs |
 | 15 ns | 94 / 189 | 86 | 29.51 MHz (33.89 ns) | 3.2 µs / 6.4 µs: 2–3% better than 10 ns, inside placement noise? (seeds below) |
-| **20 ns** | 88 / 182 | 80 | 29.85 MHz (33.50 ns: 5.57 logic, 27.93 routing) | **2.9 µs / 6.1 µs: best** |
+| **20 ns (chosen, tag `step-9-clock-20ns`)** | 88 / 182 | 80 | 29.85 MHz (33.50 ns: 5.57 logic, 27.93 routing) | **2.95 µs / 6.10 µs: best** |
+| 22 ns | 88 / 182 | 80 | not run (same cycles as 20 ns in every scenario) | — |
+| 25 ns | 87 / 181 | 79 | 28.32 MHz (35.31 ns) | 3.07 µs / 6.39 µs: one cycle fewer, inside the noise; the run also took 34 min to route |
+| 20 ns, `--do-not-chain-memories` | 109 / 238 | 97 | 31.36 MHz (31.89 ns) | 3.48 µs / 7.59 µs: fastest clock, but 24% more cycles |
 | 30 ns | 85 / 179 | 78 | 25.96 MHz (38.52 ns: **18.07 logic**, 20.46 routing) | 3.3 µs / 6.9 µs: worse, the clock drops |
+
+**Chosen: 20 ns.** Set as the Makefile default (`HLS_CLOCK_PERIOD ?= 20`, the only line changed outside `design/` and `software/`; the rules allow changing Bambu's options). Fewer states also means less logic: 34% → 29% of the logic cells, 13% → 11% of the flip-flops.
 | 10 ns, `--do-not-chain-memories` | 118 / 250 | 107 | 33.39 MHz (29.95 ns) | 3.5 µs / 7.5 µs: worse (the faster clock doesn't pay for 18–26% more cycles) |
 
 **Placement noise.** The same netlist placed and routed with different seeds (nextpnr `--seed`, same arguments as `make timing` otherwise; logs in the scratchpad `results/seeds/`):
@@ -175,7 +182,7 @@ Cycles for step 8 at different `HLS_CLOCK_PERIOD` values, and with `--do-not-cha
 | 15 ns | 29.51 MHz | 29.87, 30.46, 30.45 | 29.51–30.46 | 30.07 |
 | 20 ns | 29.85 MHz | 28.72, 30.04, 29.79 | 28.72–30.04 | 29.60 |
 
-At 20 ns the clock is again the same within the noise, and market data takes 88 cycles instead of 100: with the mean clock of each, 100 / 29.91 MHz = 3.34 µs at 10 ns against 88 / 29.60 MHz = 2.97 µs at 20 ns, about 11% lower (calculated). Using 20 ns needs the Makefile's `HLS_CLOCK_PERIOD ?= 10` line changed: **undecided** (the rules allow changing Bambu's options but not the rest of the codebase).
+At 20 ns the clock is again the same within the noise, and market data takes 88 cycles instead of 100: with the mean clock of each, 100 / 29.91 MHz = 3.34 µs at 10 ns against 88 / 29.60 MHz = 2.97 µs at 20 ns, about 11% lower (calculated). **Decided: 20 ns**, by changing the Makefile's `HLS_CLOCK_PERIOD ?= 10` to `?= 20` (tag `step-9-clock-20ns`).
 
 So **the clock varies by about ±0.8 MHz (±5%) from placement alone**, and 10 ns and 15 ns give the same clock within that noise. The cycle counts, though, are exact and don't vary: 15 ns takes 6% fewer cycles. So 15 ns is genuinely ~6% faster, from cycles, not from the clock.
 

@@ -7,9 +7,9 @@ The source of every number in [../04-changes.md](../04-changes.md) and [../03-ba
 | Folder | Code | Measured on |
 |---|---|---|
 | `starter` | tag `starter` | this repo |
-| `step1` … `step8` | the steps of [04-changes.md](../04-changes.md), each on top of the one before | a scratch copy built from this repo. **Steps 1 and 2 were then reproduced on this repo** (tags `step-1-cold-path`, `step-2-no-quote-history`): every cycle count and every resource number is identical |
-| `step8-period-5ns` … `step8-period-30ns` | step 8, built with `HLS_CLOCK_PERIOD=5`, 15, 20, 25, 30 | scratch copy |
-| `step8-no-chain-memories` | step 8, `BAMBU_FLAGS=--do-not-chain-memories` | scratch copy |
+| `step1` … `step8` | the steps of [04-changes.md](../04-changes.md), each on top of the one before | a scratch copy built from this repo. **Every step was then reproduced on this repo** (tags `step-1-cold-path` … `step-8-write-words`): every cycle count and every `make timing` result is identical. Step 3's `make timing` was stopped on both (it doesn't finish routing) |
+| `step8-period-5ns` … `step8-period-30ns` | step 8, built with `HLS_CLOCK_PERIOD=5`, 15, 20, 22, 25, 30 | scratch copy. **20 ns is the final design** (tag `step-9-clock-20ns`), reproduced on this repo with identical results |
+| `step8-no-chain-memories`, `step8-period-20ns-no-chain-memories` | step 8 at 10 ns and 20 ns, `BAMBU_FLAGS=--do-not-chain-memories` | scratch copy |
 | `step8-unroll-division` | step 8 plus `#pragma unroll` on the division loop | scratch copy |
 | `step8-always-inline` | step 8 plus `__attribute__((always_inline))` on `Requote` and `Book::Reduce` | scratch copy |
 
