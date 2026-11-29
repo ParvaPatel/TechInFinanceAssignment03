@@ -228,7 +228,8 @@ verify: $(BUILD)/testbench
 # ---------------------------------------------------------------------------
 
 HLS_DIR          := $(BUILD)/hls
-HLS_CLOCK_PERIOD ?= 10
+# 20 ns: the lowest measured latency (cycles x the ECP5's period); see notes/04-changes.md section 10.
+HLS_CLOCK_PERIOD ?= 20
 BAMBU_FLAGS      ?=
 BAMBU_INCLUDES   := -I$(CURDIR)/design -I$(abspath $(TOOLS_DIR)/bambu-include) \
 	$(if $(wildcard /usr/include/x86_64-linux-gnu),-I/usr/include/x86_64-linux-gnu)
