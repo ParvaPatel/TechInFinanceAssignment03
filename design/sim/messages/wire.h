@@ -44,7 +44,9 @@ private:
 
 struct Packet {
     std::uint8_t size = 0;
-    std::array<std::uint8_t, kMaxPacketSize> data{};
+    // The message's bytes as little-endian 64-bit words, as in Bytes. (Was a
+    // byte array; the orders go out over the 64-bit bus a word at a time.)
+    std::uint64_t words[kMaxPacketSize / 8] = {};
 };
 
 // Serializes a message (specialized per message type in wire_fields.h).

@@ -33,11 +33,20 @@ T Load(const std::uint64_t* words, int offset) {
     return static_cast<T>(value);
 }
 
+// Writes `field` at byte `offset` of a message held as little-endian 64-bit
+// words that start zeroed (see Packet in wire.h). The mirror of Load: with a
+// constant offset, only wiring.
 template <typename T>
-void Store(std::uint8_t* bytes, int offset, T field) {
-    const auto value = static_cast<std::uint64_t>(field);
-    for (int i = 0; i < static_cast<int>(sizeof(T)); ++i) {
-        bytes[offset + i] = static_cast<std::uint8_t>(value >> (8 * i));
+void Store(std::uint64_t* words, int offset, T field) {
+    auto value = static_cast<std::uint64_t>(field);
+    if (sizeof(T) < 8) {
+        value &= (std::uint64_t{1} << (8 * sizeof(T))) - 1;  // the field's own bytes only
+    }
+    const int word = offset / 8;
+    const int shift = 8 * (offset % 8);
+    words[word] |= value << shift;
+    if (shift + 8 * static_cast<int>(sizeof(T)) > 64) {
+        words[word + 1] |= value >> (64 - shift);
     }
 }
 
@@ -188,7 +197,7 @@ inline oe::Canceled Decode<oe::Canceled>(Bytes s) {
 template <>
 inline Packet Encode<oe::EnterOrder>(const oe::EnterOrder& m) {
     Packet p;
-    std::uint8_t* b = p.data.data();
+    std::uint64_t* b = p.words;
     p.size = 25;
     Store(b, 0, m.type);
     Store(b, 1, m.token);
@@ -203,7 +212,7 @@ inline Packet Encode<oe::EnterOrder>(const oe::EnterOrder& m) {
 template <>
 inline Packet Encode<oe::ReplaceOrder>(const oe::ReplaceOrder& m) {
     Packet p;
-    std::uint8_t* b = p.data.data();
+    std::uint64_t* b = p.words;
     p.size = 29;
     Store(b, 0, m.type);
     Store(b, 1, m.existing_token);
@@ -216,7 +225,7 @@ inline Packet Encode<oe::ReplaceOrder>(const oe::ReplaceOrder& m) {
 template <>
 inline Packet Encode<oe::CancelOrder>(const oe::CancelOrder& m) {
     Packet p;
-    std::uint8_t* b = p.data.data();
+    std::uint64_t* b = p.words;
     p.size = 13;
     Store(b, 0, m.type);
     Store(b, 1, m.token);

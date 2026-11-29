@@ -48,11 +48,13 @@ void market_maker_top(unsigned char kind, const unsigned char message[64], unsig
         market_maker.OnTimer(now, credit, halt);
     }
 
-    // Only the orders sent, and only their own bytes: the testbench reads
-    // nothing else (top.h), and each byte written is a memory access.
+    // Only the orders sent, and only the words holding their bytes: the
+    // testbench reads nothing else (top.h). Each write to `orders` is a
+    // memory access, and the bus carries 64 bits, so a word at a time.
+    Word* order_words = reinterpret_cast<Word*>(&orders[0][0]);
     for (int i = 0; i < session.sent_count; ++i) {
-        for (int j = 0; j < session.sent[i].size; ++j) {
-            orders[i][j] = session.sent[i].data[j];
+        for (int w = 0; w < (session.sent[i].size + 7) / 8; ++w) {
+            order_words[8 * i + w] = session.sent[i].words[w];
         }
         order_sizes[i] = session.sent[i].size;
     }
