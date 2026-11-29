@@ -2,7 +2,7 @@
 
 *Written 2026-11-28. Previous: [03-baseline.md](03-baseline.md).*
 
-Every number here was first measured on a scratch copy built step by step from the starter, then **re-measured on the real repo for every step** as it was committed and tagged (`step-1-cold-path` … `step-9-clock-20ns`): all cycle counts and every `make timing` result came out identical. The only exception is step 3, whose `make timing` doesn't finish (section 4). Cycles come from `make verify-rtl` (all 7 scenarios); resources and clock frequency come from `make timing`. **Latency in ns = cycles × minimum clock period, calculated**, never measured directly.
+Every number here was first measured on a scratch copy built step by step from the starter, then **re-measured on the real repo for every step** as it was committed and tagged (`step-1-cold-path` … `step-10-unroll-order-copy`): all cycle counts and every `make timing` result came out identical. The only exception is step 3, whose `make timing` doesn't finish (section 4). Cycles come from `make verify-rtl` (all 7 scenarios); resources and clock frequency come from `make timing`. **Latency in ns = cycles × minimum clock period, calculated**, never measured directly.
 
 ## Contents
 
@@ -17,6 +17,7 @@ Every number here was first measured on a scratch copy built step by step from t
 9. [Step 8: write the orders as 64-bit words](#9-step-8-write-the-orders-as-64-bit-words)
 10. [Bambu's clock period and chaining](#10-bambus-clock-period-and-chaining)
 11. [What didn't work](#11-what-didnt-work)
+12. [Step 10: the order copy unrolled](#12-step-10-the-order-copy-unrolled)
 
 ---
 
@@ -35,7 +36,8 @@ Every number here was first measured on a scratch copy built step by step from t
 | 6. Tables in their own memories | 237 / 653 | 216 / 430 | 31 | **168** |
 | 7. Message read as words | 159 / 576 | 129 / 339 | 31 | 91 |
 | 8. Orders written as words | 100 / 198 | 93 / 150 | 30 | 91 |
-| **9. Bambu at 20 ns (final)** | **88 / 182** | **80 / 136** | 29 | 90 |
+| 9. Bambu at 20 ns | 88 / 182 | 80 / 136 | 29 | 90 |
+| **10. Order copy unrolled (final)** | **88 / 182** | **80 / 136** | 29 | 90 |
 
 **Resources and clock** (`make timing`):
 
@@ -50,7 +52,8 @@ Every number here was first measured on a scratch copy built step by step from t
 | 6 | 32 (20%) | 35,458 (42%) | 14,946 | 64 (30%) | 29.65 MHz (33.73 ns) | 8.0 µs / 22.0 µs |
 | 7 | 28 (17%) | 35,300 (42%) | 14,819 | 64 (30%) | 29.09 MHz (34.38 ns) | 5.5 µs / 19.8 µs |
 | 8 | 28 (17%) | 28,820 (34%) | 11,205 | 64 (30%) | 30.40 MHz (32.89 ns) | 3.3 µs / 6.5 µs |
-| **9. Bambu at 20 ns (final)** | **28 (17%)** | **24,907 (29%)** | **9,927** | **64 (30%)** | **29.85 MHz (33.50 ns)** | **2.95 µs / 6.10 µs** |
+| 9. Bambu at 20 ns | 28 (17%) | 24,907 (29%) | 9,927 | 64 (30%) | 29.85 MHz (33.50 ns) | 2.95 µs / 6.10 µs |
+| **10. Order copy unrolled (final)** | **28 (17%)** | **25,012 (29%)** | **10,016** | **64 (30%)** | **31.48 MHz (31.77 ns)** | **2.80 µs / 5.78 µs** |
 
 ---
 
@@ -208,3 +211,30 @@ So **the clock varies by about ±0.8 MHz (±5%) from placement alone**, and 10 n
 | `#pragma unroll` on `DivideBelow2To21`'s 21-step loop (on step 8) | Identical cycles in all 7 scenarios | The compiler already unrolls a fixed 21-iteration loop at `-O2` |
 | Inline `Requote` and `Book::Reduce` into the top level, to save the start/done handshake of a separate sub-circuit (on step 8) | `--panda-parameter=inline-max-cost=100000` and `--inline-fname=…`: no effect (Bambu kept them separate). `__attribute__((always_inline))` in C++: inlined, market data mean 100 → 97 but worst 198 → 202, multiplier units 23 → 35, and two new g++ warnings | Spending area for speed, as the lecture suggests, but here the gain is ~3% on average and none in the worst case |
 | Loop pipelining (an initiation interval) | Not applicable | The block handles one event per call (the testbench waits for `done`), so there's no stream of items to overlap. The one long loop left, `RecomputeBest`'s ladder scan, decides whether to continue from the value it just read from block RAM: the "control feedback" the lecture describes, which no pipeline pragma can remove |
+
+### Lecture 10's loop and retiming ideas, tried on the final design
+
+Run on scratch branches from `step-9-clock-20ns` (never merged; raw data in `data/exp-*`). Bambu 2024.10 has no loop-pipelining pragma: it pipelines whole functions (`--pipelining=<function>[=II]`, `--help`), so "pipelining a loop" means making the work its own function and pipelining that.
+
+| Experiment (branch) | Change | Market data mean / worst | Exec. reports mean / worst | Result |
+|---|---|---|---|---|
+| Final design | — | 88 / 182 | 80 / 136 | |
+| `exp-unroll-order-copy` | The order-copy loop as a fixed 4-word loop with a guard and `#pragma unroll` (the largest order, a Replace, is 29 bytes = 4 words) | 88 / 182 | 80 / 136 | **Cycles identical in all 7 scenarios** (the copies can't overlap: each word is a block-RAM read and a bus write, one access per cycle each, `MEM_ACC_11`). **But the clock is faster:** 31.48 MHz (31.77 ns) against 29.85, and over 4 placements 30.80–31.84 MHz (mean 31.36) against the final design's 28.72–30.04 (mean 29.60): **no overlap, so not placement noise.** Latency with the mean clocks: 88 / 31.36 MHz = **2.81 µs** against 2.97 µs (−5.6%, calculated). Mechanism, *not fully traced*: both critical paths run main state machine → shared memory bus (`Mout_addr_ram` …) → a ladder's block-RAM input; the unrolled path is 1.7 ns shorter even though its state machine is *larger* (246 states against 231, 7,567 flip-flops against 7,305, `bambu.log`). Likely: each write's bus address becomes a constant offset per state, instead of loop-counter arithmetic (`8 * i + w`, trip count `(size + 7) / 8`), so the logic feeding the bus address is shallower |
+| `exp-loop-pipeline` A | `DivideBelow2To21` and `RecomputeBest` made separate functions (`noinline`), not pipelined: the fair baseline for B and C | 88 / 187 | 82 / 141 | 2–5 cycles slower: each call is a start/done handshake between state machines |
+| `exp-loop-pipeline` B | A + `--pipelining=…DivideBelow2To21…` (II = 1) | 88 / 187 | 82 / 141 | **Cycles identical to A.** Pipelining raises throughput (one new division per cycle); called once per event, its latency doesn't change. **And the clock is slower:** 28.50 MHz (35.09 ns), now **16.48 ns of logic** (the final design: 5.57): the pipelined divider's stages are long chains sized for Bambu's 20 ns AMD timing, which the ECP5 runs slower. Latency 88 × 35.09 ns = 3.09 µs (worse) |
+| `exp-loop-pipeline` C | A + `--pipelining=…RecomputeBest…` | — | — | **Bambu fails**: `error -> This point should never be reached - not expected from S_5 to S_10 … Please report bugs` (`data/exp-pipeline-C-pipeline-ladder-scan/bambu-error.txt`). Its function pipelining can't handle a function whose control flow loops back on itself, as the scan does: each step decides whether to continue from the value it just read (the lecture's control feedback) |
+| `exp-retiming`, 1st try | Same Verilog as the final design; Yosys `synth_ecp5 -retime`, then the same nextpnr command as `make timing`. Not submittable: the synthesis command is in the Makefile | 88 / 182 | 80 / 136 | **Not a result.** Every count came out *identical* to the final design (29.85 MHz, 24,907 cells, 9,927 flip-flops), which is what prompted a check: in Yosys 0.70 `synth_ecp5` is a wrapper for `synth_lattice`, which has **no `-retime` option** (`yosys -h synth_lattice`); the flag was accepted silently and did nothing |
+| `exp-retiming`, 2nd try | The same, with `-dff` (`synth_lattice`: "run 'abc9' with -dff option": ABC9 also optimises across flip-flops, where retiming happens) | 88 / 182 | 80 / 136 | **No gain:** 29.97 MHz (33.37 ns) against 29.85, inside the noise; latency 2.94 µs against 2.95. It did take effect: synthesis took 957 s instead of ~2 min, and the critical path changed shape, **11.28 ns logic + 22.09 ns routing** (final design: 5.57 + 27.93). The total barely moved: moving registers across logic can't shorten a path that is mostly wire. 25,109 cells, 9,785 flip-flops |
+
+---
+
+## 12. Step 10: the order copy unrolled
+
+| | |
+|---|---|
+| **What** | In `top.cpp`, the loop that writes each sent order out (`(size + 7) / 8` words) becomes a fixed 4-word loop with `#pragma unroll` and a guard `if (w < (size + 7) / 8)`. The largest order, a Replace, is 29 bytes, so 4 words always suffice |
+| **Where it came from** | Lecture 10's point that loops are where HLS tuning happens. Tried on the scratch branch `exp-unroll-order-copy` (section 11), first only for cycles |
+| **Evidence** | **Cycles identical** in all 7 scenarios (market data 88 / 182, execution reports 80 / 136). **Clock faster:** 29.85 → 31.48 MHz (`make timing`, on the real repo, identical to the branch). Over 4 placements each: 30.80–31.84 MHz (mean 31.36) against 28.72–30.04 (mean 29.60), **no overlap**, so it is not placement noise. Latency 2.95 → **2.80 µs mean, 6.10 → 5.78 µs worst** (calculated, default placement); with the 4-placement means, 2.97 → 2.81 µs (−5.6%) |
+| **Why, as far as measured** | Not from fewer cycles: the copies can't overlap (one access per cycle on the block RAM and on the bus). Not from a smaller state machine either: it is slightly *larger* (246 states against 231; 7,567 flip-flops against 7,305, `bambu.log`). Both critical paths run main state machine → shared memory bus (`Mout_addr_ram` …) → a ladder's block-RAM input, and the unrolled one is 1.7 ns shorter. **Likely, not traced gate by gate:** each write's bus address is now a constant offset in its own state, not loop-counter arithmetic (`8 * i + w`, with a trip count computed at run time), so the logic that drives the bus address is shallower |
+| **Trade-off** | A few more states and flip-flops (+105 logic cells, +89 flip-flops). The guard keeps exactly the same writes as before, so no extra bus accesses |
+| **Likely questions** | Why does unrolling help when the cycles don't change? (The clock, not the cycles: the critical path is the bus address logic.) How do you know it isn't placement luck? (4 placements each, no overlap.) Why only 4 words? (The largest order is 29 bytes) |

@@ -11,6 +11,9 @@ The source of every number in [../04-changes.md](../04-changes.md) and [../03-ba
 | `step8-period-5ns` … `step8-period-30ns` | step 8, built with `HLS_CLOCK_PERIOD=5`, 15, 20, 22, 25, 30 | scratch copy. **20 ns is the final design** (tag `step-9-clock-20ns`), reproduced on this repo with identical results |
 | `step8-no-chain-memories`, `step8-period-20ns-no-chain-memories` | step 8 at 10 ns and 20 ns, `BAMBU_FLAGS=--do-not-chain-memories` | scratch copy |
 | `step8-unroll-division` | step 8 plus `#pragma unroll` on the division loop | scratch copy |
+| `exp-unroll-order-copy` | `step-9-clock-20ns` plus the order-copy loop fully unrolled (scratch branch of the same name) | scratch copy; 4 placements in `seeds.txt` (`unroll-seed*`) |
+| `exp-pipeline-A-separate-functions`, `-B-pipeline-division`, `-C-pipeline-ladder-scan` | `step-9-clock-20ns` with `DivideBelow2To21` and `RecomputeBest` as separate functions (A), plus `--pipelining` on the division (B) or the ladder scan (C, Bambu error) | scratch branch `exp-loop-pipeline` |
+| `exp-retiming-dff`, `exp-retiming-noop` | `step-9-clock-20ns`'s Verilog, synthesized with `synth_ecp5 -dff` (real) or `-retime` (silently ignored by Yosys 0.70: not a result) | scratch branch `exp-retiming` |
 | `step8-always-inline` | step 8 plus `__attribute__((always_inline))` on `Requote` and `Book::Reduce` | scratch copy |
 
 The scratch steps 1–8 differ from the code committed here only in comments and in when the unused floating-point code is deleted (step 1 here). That changes no hardware: the generated Verilog has the same size, the same multipliers and identical cycle counts.

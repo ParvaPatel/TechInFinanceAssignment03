@@ -1,0 +1,311 @@
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:       0/    365     0%
+Info: 	                DCCA:       0/     56     0%
+Info: 	              DP16KD:      64/    208    30%
+Info: 	          MULT18X18D:      28/    156    17%
+Info: 	              ALU54B:       0/     78     0%
+Info: 	             EHXPLLL:       0/      4     0%
+Info: 	             EXTREFB:       0/      2     0%
+Info: 	                DCUA:       0/      2     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    224     0%
+Info: 	            SIOLOGIC:       0/    141     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/     14     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	          TRELLIS_FF:    9478/  83640    11%
+Info: 	        TRELLIS_COMB:   24128/  83640    28%
+Info: 	        TRELLIS_RAMW:       0/  10455     0%
+
+
+Info: Critical path report for clock 'clock' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  5.83  5.83 Source _market_maker_top_i0.Datapath_i.array_511231_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.14.DOB0
+Info:    routing  2.13  7.96 Net _market_maker_top_i0.Datapath_i.array_511231_0.ARRAY_1D_STD_BRAM_instance.BRAM_MEMORY_instance.genblk1.TRUE_DUAL_PORT_BYTE_ENABLING_RAM_instance.memory.0.6_DOB0[2] (33,70) -> (50,71)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_Z_C_PFUMX_Z_1_ALUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  8.20 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_Z_C_PFUMX_Z_1_ALUT_LUT4_Z.F
+Info:    routing  0.00  8.20 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_Z_C_PFUMX_Z_1_ALUT (50,71) -> (50,71)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_Z_C_PFUMX_Z_1_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:133.22-133.24
+Info:      logic  0.17  8.36 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_Z_C_PFUMX_Z_1_BLUT_LUT4_Z.OFX
+Info:    routing  2.15  10.52 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_Z_C[2] (50,71) -> (58,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_C_D_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  10.75 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_C_D_LUT4_Z.F
+Info:    routing  0.91  11.66 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_C_D[1] (58,56) -> (58,54)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_C.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  11.90 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_4.reg_out1_LUT4_A_1_Z_LUT4_Z_C_PFUMX_Z_C0_LUT4_C.F
+Info:    routing  0.63  12.53 Net _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_25_DI_LUT4_C_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_C_Z_LUT4_Z_2_B_LUT4_Z_C[2] (58,54) -> (58,54)
+Info:                          Sink _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_25_DI_LUT4_C_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_C_Z_LUT4_Z_2_B_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  12.77 Source _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_25_DI_LUT4_C_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_C_Z_LUT4_Z_2_B_LUT4_Z.F
+Info:    routing  1.20  13.97 Net _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_25_DI_LUT4_C_1_Z_LUT4_D_Z_LUT4_D_Z_LUT4_C_Z_LUT4_Z_2_B[2] (58,54) -> (64,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_48_DI_LUT4_C_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1_C_PFUMX_Z_C0_LUT4_C_Z_LUT4_D_Z_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  14.20 Source _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_48_DI_LUT4_C_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1_C_PFUMX_Z_C0_LUT4_C_Z_LUT4_D_Z_LUT4_Z.F
+Info:    routing  2.50  16.70 Net _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_48_DI_LUT4_C_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1_C_PFUMX_Z_C0_LUT4_C_Z_LUT4_D_Z[2] (64,56) -> (47,42)
+Info:                          Sink _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_48_DI_LUT4_C_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1_C_PFUMX_Z_C0_LUT4_C_Z_LUT4_D_Z_LUT4_D.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  16.94 Source _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_48_DI_LUT4_C_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1_C_PFUMX_Z_C0_LUT4_C_Z_LUT4_D_Z_LUT4_D.F
+Info:    routing  2.52  19.45 Net _market_maker_top_i0.Datapath_i.reg_283.reg_out1_TRELLIS_FF_Q_48_DI_LUT4_C_Z_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1_C_PFUMX_Z_C0_LUT4_C_Z_LUT4_D_Z_LUT4_D_Z[2] (47,42) -> (32,58)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.fu__ZN3app4Book13RecomputeBestEN3sim4SideE_500089_517010.in1_MULT18X18D_P9.A0
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  3.93  23.38 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.fu__ZN3app4Book13RecomputeBestEN3sim4SideE_500089_517010.in1_MULT18X18D_P9.P18
+Info:    routing  1.65  25.03 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.fu__ZN3app4Book13RecomputeBestEN3sim4SideE_500089_517010.in1[18] (32,58) -> (36,57)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.A
+Info:                          Defined in:
+Info:                               market_maker_top.v:1997.27-1997.30
+Info:      logic  0.45  25.48 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  25.48 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (36,57) -> (36,57)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  25.48 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  25.48 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (36,57) -> (36,57)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               market_maker_top.v:2001.17-2001.26
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  25.55 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  25.55 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (36,57) -> (36,57)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  25.55 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  25.55 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (36,57) -> (37,57)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               market_maker_top.v:2001.17-2001.26
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.44  25.99 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.F
+Info:    routing  1.44  27.43 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S0 (37,57) -> (36,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.A
+Info:      logic  0.45  27.87 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  27.87 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (36,56) -> (36,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  27.87 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  27.87 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (36,56) -> (36,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               market_maker_top.v:2001.17-2001.26
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  27.94 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  27.94 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (36,56) -> (36,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  27.94 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  27.94 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (36,56) -> (36,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               market_maker_top.v:2001.17-2001.26
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  28.02 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  28.02 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (36,56) -> (36,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  28.02 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  28.02 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (36,56) -> (36,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               market_maker_top.v:2001.17-2001.26
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  28.09 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  28.09 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (36,56) -> (36,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  28.09 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  28.09 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT_CIN (36,56) -> (37,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               market_maker_top.v:2001.17-2001.26
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  28.16 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  28.16 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT$CCU2_FCI_INT (37,56) -> (37,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  28.16 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  28.16 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_CIN (37,56) -> (37,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               market_maker_top.v:2001.17-2001.26
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  28.23 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  28.23 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1$CCU2_FCI_INT (37,56) -> (37,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  28.23 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  28.23 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1_COUT (37,56) -> (37,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               market_maker_top.v:2001.17-2001.26
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.44  28.67 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S1_CCU2C_S1$CCU2_COMB0.F
+Info:    routing  1.02  29.69 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_A1_LUT4_Z_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_S0[2] (37,56) -> (39,59)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A0_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  29.93 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A0_LUT4_Z.F
+Info:    routing  1.19  31.12 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_A0 (39,59) -> (39,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.A
+Info:      logic  0.45  31.57 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  31.57 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (39,55) -> (39,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  31.57 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  31.57 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT_CIN (39,55) -> (39,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  31.64 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  31.64 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT$CCU2_FCI_INT (39,55) -> (39,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  31.64 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  31.64 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_CIN (39,55) -> (40,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  31.71 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB0.FCO
+Info:    routing  0.00  31.71 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_FCI_INT (40,55) -> (40,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.FCI
+Info:      logic  0.00  31.71 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.FCO
+Info:    routing  0.00  31.71 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT (40,55) -> (40,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  31.78 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  31.78 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN$CCU2_FCI_INT (40,55) -> (40,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  31.78 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  31.78 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT (40,55) -> (40,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  31.85 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  31.85 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (40,55) -> (40,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  31.85 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  31.85 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (40,55) -> (40,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  31.92 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  31.92 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (40,55) -> (40,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  31.92 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  31.92 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (40,55) -> (41,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  31.99 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  31.99 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (41,55) -> (41,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  31.99 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  31.99 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (41,55) -> (41,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  32.06 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  32.06 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (41,55) -> (41,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  32.06 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  32.06 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (41,55) -> (41,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  32.13 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  32.13 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (41,55) -> (41,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  32.13 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  32.13 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (41,55) -> (41,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  32.20 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  32.20 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (41,55) -> (41,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  32.20 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  32.20 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (41,55) -> (42,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  32.28 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  32.28 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (42,55) -> (42,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  32.28 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  32.28 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (42,55) -> (42,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  32.35 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  32.35 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (42,55) -> (42,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  32.35 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  32.35 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (42,55) -> (42,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  32.42 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  32.42 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (42,55) -> (42,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  32.42 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  32.42 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (42,55) -> (42,55)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.44  32.86 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.F
+Info:    routing  1.13  33.99 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_DI_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN_S0[1] (42,55) -> (43,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_21_DI_CCU2C_S0$CCU2_COMB1.A
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.45  34.44 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_21_DI_CCU2C_S0$CCU2_COMB1.FCO
+Info:    routing  0.00  34.44 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_21_DI_CCU2C_S0_COUT (43,56) -> (43,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_23_DI_CCU2C_S0$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  34.51 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_23_DI_CCU2C_S0$CCU2_COMB0.FCO
+Info:    routing  0.00  34.51 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_23_DI_CCU2C_S0$CCU2_FCI_INT (43,56) -> (43,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_23_DI_CCU2C_S0$CCU2_COMB1.FCI
+Info:      logic  0.00  34.51 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_23_DI_CCU2C_S0$CCU2_COMB1.FCO
+Info:    routing  0.00  34.51 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_23_DI_CCU2C_S0_COUT (43,56) -> (43,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_25_DI_CCU2C_S0$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /opt/a3tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.44  34.95 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_25_DI_CCU2C_S0$CCU2_COMB0.F
+Info:    routing  0.13  35.08 Net _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_25_DI (43,56) -> (43,56)
+Info:                          Sink _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_25.DI
+Info:      setup  0.00  35.08 Source _market_maker_top_i0.Datapath_i._ZN3app4Book13RecomputeBestEN3sim4SideE_986_i0.Datapath_i.reg_6.out1_TRELLIS_FF_Q_25.DI
+Info: 16.48 ns logic, 18.60 ns routing
