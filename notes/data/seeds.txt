@@ -1,0 +1,10 @@
+nextpnr --seed runs on the same synthesized netlist (same arguments as make timing plus --seed N)
+p10-seed11: 29.82 MHz
+p10-seed22: 28.92 MHz
+p10-seed33: 30.50 MHz
+p15-seed11: 29.87 MHz
+p15-seed22: 30.46 MHz
+p15-seed33: 30.45 MHz
+p20-seed11: 28.72 MHz
+p20-seed22: 30.04 MHz
+p20-seed33: 29.79 MHz

@@ -1,0 +1,15 @@
+Timing: ECP5 LFE5U-85F, speed grade 6
+
+  The design does not fit the chip; place and route failed:
+    ERROR: Unable to place cell '_market_maker_top_i0.Datapath_i.reg_245.in1_TRELLIS_FF_Q_17_DI_CCU2C_S1_B1_CCU2C_S1_B1_MULT18X18D_P35', no BELs remaining to implement cell type 'MULT18X18D'
+
+  What it needs (over 100% doesn't fit):
+  logic cells (LUTs)   50510 of 83640 (60%)
+  flip-flops           22536 of 83640 (26%)
+  block RAMs           108 of 208 (51%)
+  multipliers          212 of 156 (135%)
+make: *** [Makefile:324: timing] Error 1
+
+real	3m5.329s
+user	3m13.321s
+sys	0m3.262s

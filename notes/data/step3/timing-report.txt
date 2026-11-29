@@ -1,0 +1,16 @@
+NOT A TIMING RESULT.
+
+make timing on step 3 was stopped by hand after about 35 minutes: the
+router was not converging (see pnr-excerpt-stopped.txt: about 145,000
+wires still overused after 2,080 s of routing, falling only slowly).
+
+When the run was stopped, timing/report.sh still read the incomplete
+pnr.log, and printed "max clock frequency 20.84 MHz". That number is
+nextpnr's estimate from placement, before routing finished. It is not
+a measured clock frequency and must not be quoted.
+
+What is valid (printed by nextpnr before placement starts):
+  logic cells (LUTs)   41580 of 83640 (49%)
+  flip-flops           17781 of 83640 (21%)
+  block RAMs           56 of 208 (26%)
+  multipliers          132 of 156 (84%)

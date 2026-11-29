@@ -1,0 +1,35 @@
+== basic
+first event (includes start-up): 102 cycles
+market data: 27 events, mean 126 cycles, max 237 cycles
+execution report: 16 events, mean 119 cycles, max 182 cycles
+timer: 10 events, mean 35 cycles, max 35 cycles
+== empty_side
+first event (includes start-up): 102 cycles
+market data: 15 events, mean 117 cycles, max 249 cycles
+execution report: 6 events, mean 90 cycles, max 112 cycles
+timer: 20 events, mean 35 cycles, max 35 cycles
+== gap
+first event (includes start-up): 102 cycles
+market data: 11 events, mean 103 cycles, max 214 cycles
+execution report: 4 events, mean 85 cycles, max 112 cycles
+timer: 20 events, mean 35 cycles, max 35 cycles
+== loss
+first event (includes start-up): 102 cycles
+market data: 51 events, mean 106 cycles, max 220 cycles
+execution report: 26 events, mean 112 cycles, max 178 cycles
+timer: 40 events, mean 35 cycles, max 88 cycles
+== position
+first event (includes start-up): 102 cycles
+market data: 50 events, mean 132 cycles, max 250 cycles
+execution report: 36 events, mean 106 cycles, max 160 cycles
+timer: 30 events, mean 35 cycles, max 35 cycles
+== quiet
+first event (includes start-up): 102 cycles
+market data: 25 events, mean 109 cycles, max 214 cycles
+execution report: 2 events, mean 110 cycles, max 112 cycles
+timer: 20 events, mean 35 cycles, max 35 cycles
+== sweep
+first event (includes start-up): 102 cycles
+market data: 25 events, mean 124 cycles, max 246 cycles
+execution report: 13 events, mean 102 cycles, max 145 cycles
+timer: 20 events, mean 35 cycles, max 35 cycles

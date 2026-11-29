@@ -1,0 +1,37 @@
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:       0/    365     0%
+Info: 	                DCCA:       0/     56     0%
+Info: 	              DP16KD:      56/    208    26%
+Info: 	          MULT18X18D:     132/    156    84%
+Info: 	              ALU54B:       0/     78     0%
+Info: 	             EHXPLLL:       0/      4     0%
+Info: 	             EXTREFB:       0/      2     0%
+Info: 	                DCUA:       0/      2     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    224     0%
+Info: 	            SIOLOGIC:       0/    141     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/     14     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	          TRELLIS_FF:   17781/  83640    21%
+Info: 	        TRELLIS_COMB:   41580/  83640    49%
+Info: 	        TRELLIS_RAMW:       8/  10455     0%
+
+
+Router progress when stopped (iteration | ... | overused wires | elapsed s):
+Info:      95000 |    38536      56463 |  382   618 |    145715|      31.83    1919.60|
+Info:      96000 |    38948      57051 |  412   588 |    145537|      51.80    1971.40|
+Info:      97000 |    39398      57601 |  450   550 |    145392|      54.21    2025.61|
+Info:      98000 |    39741      58258 |  343   657 |    145308|      54.68    2080.29|
+Info:      99000 |    40141      58858 |  400   600 |    145261|      59.68    2139.97|
