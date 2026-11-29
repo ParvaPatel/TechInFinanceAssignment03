@@ -19,6 +19,10 @@ std::uint32_t TickIndex(sim::Price price) {
 
 }  // namespace
 
+Book::Order Book::orders_[kMaxOrderRefs];
+Book::Ladder Book::bids_;
+Book::Ladder Book::asks_;
+
 Book::Book() {}  // (HLS port: the arrays start zeroed.)
 
 Book::Order& Book::Lookup(sim::OrderRef ref) {

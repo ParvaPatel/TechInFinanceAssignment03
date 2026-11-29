@@ -63,9 +63,14 @@ private:
     void RemoveLiquidity(const Order& order, std::uint32_t shares, bool order_gone);
     void RecomputeBest(sim::Side side);
 
-    Order orders_[kMaxOrderRefs];  // (HLS port: fixed array instead of std::vector.)
-    Ladder bids_;
-    Ladder asks_;
+    // The three tables are static: there is only ever one Book, and as
+    // separate variables each gets its own block RAM, instead of sharing one
+    // with every other member of the MarketMaker (one access at a time, and a
+    // large memory's slow output multiplexer). Static storage also starts
+    // zeroed, so nothing has to clear them at start-up. Defined in book.cpp.
+    static Order orders_[kMaxOrderRefs];  // (HLS port: fixed array instead of std::vector.)
+    static Ladder bids_;
+    static Ladder asks_;
     BookTop top_;
 };
 
