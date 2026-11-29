@@ -52,8 +52,9 @@ private:
 
     struct Ladder {
         // (HLS port: fixed array instead of std::vector; same size.)
-        std::uint64_t shares_at_tick[kMaxPrice / sim::kTickSize] = {};  // indexed by price / kTickSize
-        std::uint64_t order_count = 0;              // live market (non-own) orders
+        // (Narrowed from 64 bits: see BookTop's sizes.)
+        std::uint32_t shares_at_tick[kMaxPrice / sim::kTickSize] = {};  // indexed by price / kTickSize
+        std::uint32_t order_count = 0;              // live market (non-own) orders
     };
 
     Order& Lookup(sim::OrderRef ref);

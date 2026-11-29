@@ -16,8 +16,10 @@ namespace app {
 struct BookTop {
     sim::Price bid_price = 0;
     sim::Price ask_price = 0;
-    std::uint64_t bid_size = 0;
-    std::uint64_t ask_size = 0;
+    // (Narrowed from 64 bits: a level holds at most kMaxOrderRefs orders of
+    // at most sim::kMaxOrderShares shares each, about 1.0e9, below 2^32.)
+    std::uint32_t bid_size = 0;
+    std::uint32_t ask_size = 0;
 
     bool Valid() const { return bid_size > 0 && ask_size > 0 && bid_price < ask_price; }
 };
@@ -27,20 +29,30 @@ struct BookTop {
 //
 // Integer arithmetic only, so the result is exact. The division floors to
 // $0.0001. Precondition: top.Valid().
+//
+// (Narrowed: prices are positive and below kMaxPrice < 2^21, and sizes are
+// below 2^32, so each product is below 2^53 and their sum below 2^54. Two
+// unsigned 32 x 32-bit multiplies, exact in 64 bits, instead of 64 x 64.)
 inline sim::Price CalcMicroprice(const BookTop& top) {
-    const auto total_size = static_cast<sim::Price>(top.bid_size + top.ask_size);
-    return (top.bid_price * static_cast<sim::Price>(top.ask_size) +
-            top.ask_price * static_cast<sim::Price>(top.bid_size)) /
-           total_size;
+    const std::uint64_t total_size = std::uint64_t{top.bid_size} + top.ask_size;
+    const std::uint64_t weighted =
+        std::uint64_t{static_cast<std::uint32_t>(top.bid_price)} * top.ask_size +
+        std::uint64_t{static_cast<std::uint32_t>(top.ask_price)} * top.bid_size;
+    return static_cast<sim::Price>(weighted / total_size);
 }
 
 // Rounds a quote price to the tick grid, away from fair value: bids down,
 // asks up, so rounding never narrows the spread.
+//
+// (Narrowed to 32 bits: a quote price is fair value, below kMaxPrice < 2^21,
+// plus or minus the credit. Still signed, so it rounds exactly as before.)
 inline sim::Price RoundToTick(sim::Price price, sim::Side side) {
+    const auto p = static_cast<std::int32_t>(price);
+    constexpr auto tick = static_cast<std::int32_t>(sim::kTickSize);
     if (side == sim::Side::Buy) {
-        return price / sim::kTickSize * sim::kTickSize;
+        return p / tick * tick;
     }
-    return (price + sim::kTickSize - 1) / sim::kTickSize * sim::kTickSize;
+    return (p + tick - 1) / tick * tick;
 }
 
 }  // namespace app

@@ -95,8 +95,13 @@ void OrderManager::OnExecuted(const sim::oe::Executed& msg) {
     }
     const bool buy = q == &bid_;
     const auto shares = static_cast<std::int64_t>(msg.executed_shares);
+    // (Narrowed: shares are at most sim::kMaxOrderShares < 2^20 and our
+    // prices are below kMaxPrice < 2^21, so a 32 x 32-bit unsigned multiply
+    // is exact, instead of 64 x 64.)
+    const auto notional = static_cast<std::int64_t>(
+        std::uint64_t{msg.executed_shares} * static_cast<std::uint32_t>(msg.price));
     position_ += buy ? shares : -shares;
-    cash_ += buy ? -shares * msg.price : shares * msg.price;
+    cash_ += buy ? -notional : notional;
 
     if (q->live && q->token == msg.token) {
         q->open_shares -= msg.executed_shares;

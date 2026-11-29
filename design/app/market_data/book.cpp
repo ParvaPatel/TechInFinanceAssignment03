@@ -10,8 +10,11 @@ namespace {
 
 constexpr std::size_t kLadderSize = kMaxPrice / sim::kTickSize;
 
-std::size_t TickIndex(sim::Price price) {
-    return static_cast<std::size_t>(price / sim::kTickSize);
+// (Narrowed to unsigned 32 bits: prices are positive and below kMaxPrice. A
+// division by a constant becomes a multiply by a "magic" constant; at 64 bits
+// that takes several multipliers, at 32 bits one.)
+std::uint32_t TickIndex(sim::Price price) {
+    return static_cast<std::uint32_t>(price) / static_cast<std::uint32_t>(sim::kTickSize);
 }
 
 }  // namespace
@@ -97,7 +100,7 @@ void Book::AddLiquidity(const Order& order) {
     ++ladder.order_count;
 
     sim::Price& best = buy ? top_.bid_price : top_.ask_price;
-    std::uint64_t& best_size = buy ? top_.bid_size : top_.ask_size;
+    std::uint32_t& best_size = buy ? top_.bid_size : top_.ask_size;
     const bool improves = best_size == 0 || (buy ? order.price > best : order.price < best);
     if (improves) {
         best = order.price;
@@ -125,14 +128,14 @@ void Book::RecomputeBest(sim::Side side) {
     const bool buy = side == sim::Side::Buy;
     const Ladder& ladder = buy ? bids_ : asks_;
     sim::Price& best = buy ? top_.bid_price : top_.ask_price;
-    std::uint64_t& best_size = buy ? top_.bid_size : top_.ask_size;
+    std::uint32_t& best_size = buy ? top_.bid_size : top_.ask_size;
 
     if (ladder.order_count == 0) {
         best = 0;
         best_size = 0;
         return;
     }
-    std::size_t i = TickIndex(best);
+    std::uint32_t i = TickIndex(best);
     while (ladder.shares_at_tick[i] == 0) {
         i = buy ? i - 1 : i + 1;
     }
