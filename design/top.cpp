@@ -53,8 +53,13 @@ void market_maker_top(unsigned char kind, const unsigned char message[64], unsig
     // memory access, and the bus carries 64 bits, so a word at a time.
     Word* order_words = reinterpret_cast<Word*>(&orders[0][0]);
     for (int i = 0; i < session.sent_count; ++i) {
-        for (int w = 0; w < (session.sent[i].size + 7) / 8; ++w) {
-            order_words[8 * i + w] = session.sent[i].words[w];
+        // Fully unrolled: at most 4 words (the largest order, a Replace, is
+        // 29 bytes), so every index is a constant.
+#pragma unroll
+        for (int w = 0; w < 4; ++w) {
+            if (w < (session.sent[i].size + 7) / 8) {
+                order_words[8 * i + w] = session.sent[i].words[w];
+            }
         }
         order_sizes[i] = session.sent[i].size;
     }
