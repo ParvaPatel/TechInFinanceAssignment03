@@ -178,8 +178,6 @@ Every number here was first measured on a scratch copy built step by step from t
 
 ## 10. Bambu's clock period and chaining
 
-*(To be completed when the timing runs finish.)*
-
 Cycles for step 8 at different `HLS_CLOCK_PERIOD` values, and with `--do-not-chain-memories`:
 
 | Variant | Market data mean / worst | Execution report mean | Max clock | Latency mean / worst (calculated) |
@@ -192,9 +190,9 @@ Cycles for step 8 at different `HLS_CLOCK_PERIOD` values, and with `--do-not-cha
 | 25 ns | 87 / 181 | 79 | 28.32 MHz (35.31 ns) | 3.07 µs / 6.39 µs: one cycle fewer, inside the noise; the run also took 34 min to route |
 | 20 ns, `--do-not-chain-memories` | 109 / 238 | 97 | 31.36 MHz (31.89 ns) | 3.48 µs / 7.59 µs: fastest clock, but 24% more cycles |
 | 30 ns | 85 / 179 | 78 | 25.96 MHz (38.52 ns: **18.07 logic**, 20.46 routing) | 3.3 µs / 6.9 µs: worse, the clock drops |
+| 10 ns, `--do-not-chain-memories` | 118 / 250 | 107 | 33.39 MHz (29.95 ns) | 3.5 µs / 7.5 µs: worse (the faster clock doesn't pay for 18–26% more cycles) |
 
 **Chosen: 20 ns.** Set as the Makefile default (`HLS_CLOCK_PERIOD ?= 20`, the only line changed outside `design/` and `software/`; the rules allow changing Bambu's options). Fewer states also means less logic: 34% → 29% of the logic cells, 13% → 11% of the flip-flops.
-| 10 ns, `--do-not-chain-memories` | 118 / 250 | 107 | 33.39 MHz (29.95 ns) | 3.5 µs / 7.5 µs: worse (the faster clock doesn't pay for 18–26% more cycles) |
 
 **Placement noise.** The same netlist placed and routed with different seeds (nextpnr `--seed`, same arguments as `make timing` otherwise; logs in the scratchpad `results/seeds/`):
 
