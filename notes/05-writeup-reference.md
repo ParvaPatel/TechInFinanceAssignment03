@@ -169,5 +169,5 @@ The statement must be in your own words. These are the facts of how this assignm
 - [ ] Every number matches section 1 (and [04-changes.md](04-changes.md)).
 - [ ] The Makefile change (`HLS_CLOCK_PERIOD ?= 20`) mentioned in the write-up or appendix.
 - [ ] Compiled on Overleaf; the PDF committed with the `.tex`.
-- [ ] The final clean check passed (`make clean`, then all four targets on an export of the final commit).
+- [x] The final clean check passed (`make clean`, then all four targets on an export of the final commit): 7/7, 7/7, 31.48 MHz, 2026-11-29.
 - [ ] Where and in what form to submit: check the course page (Assignment 2: `psp8502_writeup.pdf` and `assignment02-psp8502.zip`).

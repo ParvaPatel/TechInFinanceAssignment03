@@ -4,6 +4,25 @@
 
 Every number here was first measured on a scratch copy built step by step from the starter, then **re-measured on the real repo for every step** as it was committed and tagged (`step-1-cold-path` … `step-10-unroll-order-copy`): all cycle counts and every `make timing` result came out identical. The only exception is step 3, whose `make timing` doesn't finish (section 4). Cycles come from `make verify-rtl` (all 7 scenarios); resources and clock frequency come from `make timing`. **Latency in ns = cycles × minimum clock period, calculated**, never measured directly.
 
+## The ten steps in plain words
+
+| Step | What we did, in plain words | What it bought us |
+|---|---|---|
+| 1 | Moved the volatility, credit and loss-limit maths off the chip onto the CPU, which sends just the answer with each timer tick | Floating-point maths is expensive in hardware: multipliers 313 → 212 |
+| 2 | Deleted the quote history and its end-of-day check, which only wrote to a log that does nothing in hardware | A table less to store and clear: start-up 36,846 → 28,108 cycles |
+| 3 | Used 32-bit numbers instead of 64-bit wherever the values provably fit | Smaller maths needs far fewer multipliers: 212 → 132, under the chip's 156, but it still wouldn't route |
+| 4 | Replaced the one real division with a simple 21-step "shift and subtract" version | Removed the 28-multiplier divider: **the design fits the chip** at 27.3 MHz, ≈ 36.5 µs per message |
+| 5 | Copied in only the bytes of each message, and out only the orders actually sent | Stopped ~900 wasted memory accesses per event: 997 → 233 cycles, ≈ 7.9 µs |
+| 6 | Gave the order book's three big tables their own memories instead of one shared block | The tables start out zeroed by the chip itself: start-up 27,292 → 168 cycles |
+| 7 | Read the incoming message 8 bytes at a time instead of 1 | The bus is 64 bits wide, so 8× fewer reads: 237 → 159 cycles |
+| 8 | Wrote the outgoing orders 8 bytes at a time instead of 1 | Same idea on the way out: 159 → 100 cycles, worst case 576 → 198 |
+| 9 | Told Bambu to plan for a 20 ns clock instead of 10 ns (one Makefile line) | Bambu fits more work into each step, at the same real clock: 100 → 88 cycles, ≈ 2.95 µs |
+| 10 | Unrolled the small loop that writes each order out (always 4 steps, with a check) | Same cycles, but a shorter slowest wire path: clock 29.85 → **31.48 MHz**, ≈ **2.80 µs** |
+
+**In one line:** steps 1–4 made the design small enough to fit the chip, and steps 5–10 made it fast, from ~36.5 µs to ~2.8 µs per market data message (about 13×, calculated). Cycles are market data means; µs are calculated (cycles × period).
+
+**Final clean check (2026-11-29):** on a fresh `git archive` export of tag `step-10-unroll-order-copy`, after `make clean`: `make verify` 7/7 pass, `make verify-rtl` 7/7 pass, `make timing` 31.48 MHz with the same resources as the table below.
+
 ## Contents
 
 1. [Results table](#1-results-table)
